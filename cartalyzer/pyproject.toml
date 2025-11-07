@@ -1,6 +1,6 @@
 [project]
 name = "cartalyzer"
-version = "0.1.0"
+version = "0.1.1"
 description = "Fetch and analyze e-commerce cart data"
 authors = [
     {name = "Ekene"}
@@ -8,7 +8,7 @@ authors = [
 license = {text = "MIT"}
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ['pandas>=2.3.2', 'duckdb>=1.4.1', 'requests>=2.32.5']
+dependencies = ['pandas>=2.3.2', 'duckdb>=1.4.0', 'requests>=2.32.5']
 
 [dependency-groups]
 dev = [
@@ -17,7 +17,7 @@ dev = [
 ]
 
 [tool.poetry.scripts]
-cartalyzer = "cartalyzer.pipeline.cli:main"
+cartalyzer = "pipeline.cli:main"
 
 [[tool.poetry.packages]]
 include = 'pipeline'
