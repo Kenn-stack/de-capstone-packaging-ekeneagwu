@@ -1,9 +1,12 @@
+import json
+
+from pathlib import Path
+
 from .api_client import APIClient
 from .config import ConfigManager
 from .data_analyzer import DataAnalyzer
 from .data_enricher import DataEnricher
 
-import json
 
 
 
@@ -22,7 +25,8 @@ class Pipeline:
         enriched_data = self.data_enricher.enrich_data(products, users)
         analyzed_data = self.data_analyzer.analyze_data(enriched_data)
         
-        with open('cartalyzer/seller_performance_report.json', 'w') as file:
+        output_path = Path.cwd() / 'seller_performance_report.json'
+        with open(output_path, 'w') as file:
             json.dump(analyzed_data, file, indent=4)
         
       
